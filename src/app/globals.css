@@ -212,3 +212,33 @@
     animation: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Mega menu fade-in
+   -------------------------------------------------------------------------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Mobile drawer slide-in
+   -------------------------------------------------------------------------- */
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
