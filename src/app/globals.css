@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Sanctify design tokens
+   Dark, editorial, coastal-premium. Ink base, warm sand type, brass accents.
+   ========================================================================== */
+
+@theme {
+  /* Core surfaces */
+  --color-ink: #0a0e0d;
+  --color-ink-2: #111817;
+  --color-ink-3: #1a2321;
+  --color-ink-4: #26312e;
+
+  /* Warm neutrals (type + light surfaces) */
+  --color-sand: #f6f1e8;
+  --color-sand-2: #e5dbca;
+  --color-sand-3: #b8ac99;
+  --color-sand-4: #7d7565;
+
+  /* Accents */
+  --color-brass: #c9a24b;
+  --color-brass-2: #e0bf72;
+  --color-teal: #2e8b84;
+  --color-teal-2: #45b3aa;
+  --color-clay: #b85c38;
+
+  /* Type scale additions */
+  --text-2xs: 0.6875rem;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radii */
+  --radius-4xl: 2rem;
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the sticky header never covers a heading */
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-sand);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-2);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Display face: slightly tightened, optical-size aware */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Small uppercase label used above section headings */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+/* Gradient text for accented words in headings.
+   Stays inside the gold family on purpose: blending brass into teal passes
+   through a muddy olive that badly hurt legibility on the final words. */
+@utility text-gradient-brass {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brass-2) 0%,
+    var(--color-brass) 50%,
+    var(--color-brass-2) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  /* Keep descenders from being clipped by background-clip */
+  padding-bottom: 0.08em;
+}
+
+/* Hairline border that reads as "etched" on dark surfaces */
+@utility hairline {
+  border: 1px solid color-mix(in oklab, var(--color-sand) 10%, transparent);
+}
+
+/* Frosted card surface */
+@utility surface {
+  background-color: color-mix(in oklab, var(--color-sand) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-sand) 10%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* --------------------------------------------------------------------------
+   Decorative
+   -------------------------------------------------------------------------- */
+
+/* Subtle film grain, layered over dark gradients to stop banding */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal (driven by <Reveal />)
+   -------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Marquee
+   -------------------------------------------------------------------------- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
